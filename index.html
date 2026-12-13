@@ -593,35 +593,55 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 }
 .resell-card:hover { border-color: var(--primary); transform: translateY(-2px); }
 .resell-thumb {
-  height: 110px; border-radius: 12px; background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  height: 125px; border-radius: 12px; background: #0f172a;
   display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--primary);
   margin-bottom: 10px; position: relative; overflow: hidden;
 }
 .resell-thumb img { width: 100%; height: 100%; object-fit: cover; }
+/* Coding Marketplace crisp full-image framing (no half crop!) */
+#codingMarketGrid .resell-thumb {
+  background: #0f172a;
+  height: 135px;
+}
+#codingMarketGrid .resell-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+}
 .resell-profit-tag {
   position: absolute; top: 6px; right: 6px;
   background: #10b981; color: #fff; font-size: 10px; font-weight: 700;
   padding: 2px 7px; border-radius: 8px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  z-index: 2;
 }
 .img-count-tag {
   position: absolute; bottom: 6px; left: 6px;
-  background: rgba(15,23,42,0.72); color: #fff; font-size: 9.5px; font-weight: 600;
+  background: rgba(15,23,42,0.78); color: #fff; font-size: 9.5px; font-weight: 600;
   padding: 2px 7px; border-radius: 8px;
+  z-index: 2;
 }
 
 .gallery-main-box {
-  width: 100%; height: 210px; border-radius: 14px;
-  background: #eff6ff; border: 1.5px solid var(--primary-border);
+  width: 100%; height: 240px; border-radius: 14px;
+  background: #0f172a; border: 1.5px solid var(--primary-border);
   overflow: hidden; position: relative; margin-bottom: 10px;
   display: flex; align-items: center; justify-content: center;
 }
-.gallery-main-box img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-main-box img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+.gallery-zoom-badge {
+  position: absolute; bottom: 8px; right: 8px;
+  background: rgba(15, 23, 42, 0.78); color: #fff;
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 4px 10px; border-radius: 20px; font-size: 10.5px; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; gap: 5px; z-index: 3;
+}
 .gallery-nav-btn {
   position: absolute; top: 50%; transform: translateY(-50%);
-  width: 32px; height: 32px; border-radius: 50%;
-  background: rgba(15,23,42,0.55); color: #fff; border: none;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(15,23,42,0.65); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+  cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 3;
 }
 .gallery-nav-btn.prev { left: 8px; }
 .gallery-nav-btn.next { right: 8px; }
@@ -629,12 +649,76 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
 }
 .gallery-thumb-item {
-  width: 52px; height: 52px; border-radius: 9px; overflow: hidden;
+  width: 56px; height: 56px; border-radius: 9px; overflow: hidden;
   border: 2px solid var(--border); cursor: pointer; flex-shrink: 0;
-  opacity: 0.65; transition: all 0.2s;
+  opacity: 0.65; transition: all 0.2s; background: #0f172a;
 }
 .gallery-thumb-item.active { border-color: var(--primary); opacity: 1; transform: scale(1.04); }
-.gallery-thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-thumb-item img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ===== FULL-SCREEN IMAGE LIGHTBOX ===== */
+.img-lightbox-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(2, 6, 23, 0.96);
+  z-index: 99999;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+}
+.img-lightbox-overlay.open { display: flex; animation: fadeOverlay 0.2s ease; }
+.img-lightbox-top {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; color: #fff;
+}
+.img-lightbox-body {
+  position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; overflow: auto;
+}
+.img-lightbox-body img {
+  max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px;
+}
+
+/* ===== FULL-SCREEN LIVE DEMO MODAL (NO SCROLL LOCK / NO FREEZE) ===== */
+#codingLiveDemoModal {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+  z-index: 9500;
+}
+#codingLiveDemoModal .demo-fullscreen-shell {
+  width: 100%;
+  height: 100vh;
+  max-width: 100%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.demo-topbar {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fff;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.demo-iframe-wrap {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+}
+#codingDemoIframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #ffffff;
+  -webkit-overflow-scrolling: touch;
+}
 
 .code-viewer-box {
   background: #0f172a;
@@ -661,6 +745,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  cursor: pointer;
 }
 
 .locked-service-box {
@@ -832,7 +917,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 .toast {
   position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
   background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 30px; font-size: 13px; font-weight: 600;
-  z-index: 9999; opacity: 0; transition: all 0.3s; white-space: normal; text-align:center;
+  z-index: 999999; opacity: 0; transition: all 0.3s; white-space: normal; text-align:center;
   pointer-events: none; width: 90%; max-width: 400px; box-shadow: 0 8px 25px rgba(15,23,42,0.25);
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -1258,6 +1343,22 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
+<!-- ==================== FULL-SCREEN IMAGE LIGHTBOX ==================== -->
+<div class="img-lightbox-overlay" id="fullImageLightbox" onclick="if(event.target===this) closeFullImageLightbox()">
+  <div class="img-lightbox-top">
+    <span style="font-size:13px;font-weight:700" id="lightboxCounter">1 / 1</span>
+    <button onclick="closeFullImageLightbox()" style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="img-lightbox-body">
+    <button class="gallery-nav-btn prev" onclick="slideLightbox(-1)" style="width:40px;height:40px;font-size:16px"><i class="fas fa-chevron-left"></i></button>
+    <img id="lightboxImgEl" src="" alt="Full Screen Preview">
+    <button class="gallery-nav-btn next" onclick="slideLightbox(1)" style="width:40px;height:40px;font-size:16px"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div style="color:#cbd5e1;font-size:11.5px;padding-top:6px">তীর চিহ্নে ক্লিক করে অন্য ছবিগুলো পূর্ণ স্ক্রিনে দেখুন</div>
+</div>
+
 <!-- ==================== HOME PAGE ==================== -->
 <div class="page active" id="page-home">
   <div class="hero-card">
@@ -1384,8 +1485,9 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     <div id="rsStep1">
       <div class="gallery-main-box" id="rsGalleryMain">
         <button class="gallery-nav-btn prev" onclick="slideResellGallery(-1)"><i class="fas fa-chevron-left"></i></button>
-        <img id="rsMainImg" src="" alt="Product">
+        <img id="rsMainImg" src="" alt="Product" onclick="openFullImageLightbox(rsGalleryImages, rsGalleryIdx)">
         <button class="gallery-nav-btn next" onclick="slideResellGallery(1)"><i class="fas fa-chevron-right"></i></button>
+        <button class="gallery-zoom-badge" onclick="openFullImageLightbox(rsGalleryImages, rsGalleryIdx)"><i class="fas fa-expand"></i> ফুল স্ক্রিন</button>
       </div>
       <div class="gallery-thumbs" id="rsGalleryThumbs"></div>
 
@@ -1565,8 +1667,9 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 
     <div class="gallery-main-box">
       <button class="gallery-nav-btn prev" onclick="slideCodingGallery(-1)"><i class="fas fa-chevron-left"></i></button>
-      <img id="cdMainImg" src="" alt="Coding Preview">
+      <img id="cdMainImg" src="" alt="Coding Preview" onclick="openFullImageLightbox(cdGalleryImages, cdGalleryIdx)">
       <button class="gallery-nav-btn next" onclick="slideCodingGallery(1)"><i class="fas fa-chevron-right"></i></button>
+      <button class="gallery-zoom-badge" onclick="openFullImageLightbox(cdGalleryImages, cdGalleryIdx)"><i class="fas fa-expand"></i> ফুল স্ক্রিন</button>
     </div>
     <div class="gallery-thumbs" id="cdGalleryThumbs"></div>
 
@@ -1576,12 +1679,12 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     </div>
     <p id="cdBuyModalDesc" style="font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:12px">Description...</p>
 
-    <div class="demo-link-preview-box">
+    <div class="demo-link-preview-box" onclick="openCodingLiveDemoPreview()">
       <div style="overflow:hidden">
-        <div style="font-size:10px;font-weight:700;color:var(--primary-dark);text-transform:uppercase">কোডিং লাইভ ডেমো প্রিভিউ লিংক</div>
+        <div style="font-size:10px;font-weight:700;color:var(--primary-dark);text-transform:uppercase">কোডিং লাইভ ডেমো প্রিভিউ লিংক (অটো তৈরি)</div>
         <div style="font-size:11.5px;color:var(--primary);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="cdAutoDemoUrlText">https://demo.primetask.app</div>
       </div>
-      <button class="btn btn-primary btn-sm-premium" onclick="openCodingLiveDemoPreview()">
+      <button class="btn btn-primary btn-sm-premium" onclick="event.stopPropagation(); openCodingLiveDemoPreview()">
         <i class="fas fa-external-link-alt"></i> লাইভ ডেমো দেখুন
       </button>
     </div>
@@ -1637,20 +1740,31 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   </div>
 </div>
 
-<!-- CODING LIVE DEMO INTERACTIVE PREVIEW MODAL -->
+<!-- CODING LIVE DEMO FULL-SCREEN INTERACTIVE PREVIEW MODAL -->
 <div class="modal-overlay" id="codingLiveDemoModal">
-  <div class="modal" style="height:85vh;display:flex;flex-direction:column;">
-    <div class="modal-title" style="margin-bottom:10px">
-      <span><i class="fas fa-desktop" style="color:var(--primary)"></i> লাইভ ডেমো প্রিভিউ</span>
-      <button class="modal-close" onclick="closeModal('codingLiveDemoModal')"><i class="fas fa-times"></i></button>
+  <div class="demo-fullscreen-shell">
+    <div class="demo-topbar">
+      <div style="display:flex;align-items:center;gap:8px;overflow:hidden">
+        <button onclick="closeCodingLiveDemoModal()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:#fff;width:32px;height:32px;border-radius:9px;cursor:pointer;flex-shrink:0">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <div style="overflow:hidden">
+          <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="demoTopTitle">লাইভ ডেমো প্রিভিউ</div>
+          <div style="font-size:10px;opacity:0.85">সম্পূর্ণ পেজ স্ক্রল ও টেস্ট করে দেখুন</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+        <button onclick="openDemoInNewTab()" style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.35);color:#fff;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer">
+          <i class="fas fa-external-link-alt"></i> ফুল ট্যাব
+        </button>
+        <button onclick="closeCodingLiveDemoModal()" style="background:#10b981;border:none;color:#fff;padding:6px 11px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer">
+          <i class="fas fa-shopping-cart"></i> বাই করুন
+        </button>
+      </div>
     </div>
-    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;background:var(--primary-soft);padding:6px 10px;border-radius:8px;border:1px solid var(--primary-border)">
-      <i class="fas fa-link"></i> এটি কোডিংটির লাইভ আউটপুট ডেমো। পছন্দ হলে নিচের "কিনুন" বাটনে ক্লিক করুন।
+    <div class="demo-iframe-wrap">
+      <iframe id="codingDemoIframe" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads"></iframe>
     </div>
-    <iframe id="codingDemoIframe" sandbox="allow-scripts allow-forms" style="flex:1;width:100%;border:1.5px solid var(--border);border-radius:12px;background:#fff;margin-bottom:12px"></iframe>
-    <button class="btn btn-primary" onclick="closeModal('codingLiveDemoModal')">
-      <i class="fas fa-shopping-cart"></i> প্রিভিউ শেষ — এখন বাই করুন
-    </button>
   </div>
 </div>
 
@@ -1976,7 +2090,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
         <textarea class="form-control" id="djProofText" rows="2" placeholder="আপনার ইউজারনেম বা কাজের প্রমাণ সংক্ষেপে লিখুন..."></textarea>
       </div>
 
-      <button class="btn btn-primary" onclick="submitDailyJobProof()">
+      <button class="btn btn-primary" id="btnSubmitDailyJobProof" onclick="submitDailyJobProof()">
         <i class="fas fa-paper-plane"></i> প্রুফ সাবমিট করুন
       </button>
     </div>
@@ -2536,7 +2650,6 @@ function playClickSound() {
   } catch(e) {}
 }
 
-// Global click sound on buttons / cards / nav items
 document.addEventListener('click', (e) => {
   const clickable = e.target.closest('button, .btn, .menu-item, .nav-item, .menu-list-item, .pay-logo-card, .sub-tab-btn, .withdraw-amount-btn, .balance-tab, .resell-card, .suggestion-chip');
   if(clickable) {
@@ -2544,7 +2657,6 @@ document.addEventListener('click', (e) => {
   }
 }, true);
 
-// Preload voices
 let cachedVoices = [];
 if('speechSynthesis' in window) {
   const loadVoices = () => { cachedVoices = window.speechSynthesis.getVoices(); };
@@ -2558,7 +2670,7 @@ function speakBangla(text) {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'bn-BD';
-    utter.pitch = 1.25; // Sweet female tone
+    utter.pitch = 1.25;
     utter.rate = 0.96;
     utter.volume = 1.0;
 
@@ -2640,6 +2752,34 @@ function triggerOneSecReload(callback) {
   }, 850);
 }
 
+// ============ FULL-SCREEN IMAGE LIGHTBOX ============
+let lightboxImages = [];
+let lightboxIdx = 0;
+
+function openFullImageLightbox(imagesArr, startIndex = 0) {
+  if(!imagesArr || !imagesArr.length) return;
+  lightboxImages = imagesArr;
+  lightboxIdx = Math.max(0, Math.min(startIndex, imagesArr.length - 1));
+  updateLightboxView();
+  document.getElementById('fullImageLightbox').classList.add('open');
+}
+
+function updateLightboxView() {
+  if(!lightboxImages.length) return;
+  document.getElementById('lightboxImgEl').src = lightboxImages[lightboxIdx];
+  document.getElementById('lightboxCounter').textContent = `${lightboxIdx + 1} / ${lightboxImages.length}`;
+}
+
+function slideLightbox(dir) {
+  if(!lightboxImages.length) return;
+  lightboxIdx = (lightboxIdx + dir + lightboxImages.length) % lightboxImages.length;
+  updateLightboxView();
+}
+
+function closeFullImageLightbox() {
+  document.getElementById('fullImageLightbox').classList.remove('open');
+}
+
 // ============ MONETAG AD TRIGGER HELPER ============
 function triggerMonetagAd() {
   try {
@@ -2692,7 +2832,7 @@ const usdPackages = [
 ];
 
 function makeSvgImg(title, sub, bg1, bg2) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="400" height="260" fill="url(#g)"/><circle cx="340" cy="40" r="65" fill="rgba(255,255,255,0.12)"/><circle cx="50" cy="220" r="50" fill="rgba(255,255,255,0.08)"/><text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="22" font-weight="bold">${title}</text><text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#dbeafe" font-family="Arial,sans-serif" font-size="14">${sub}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><circle cx="510" cy="60" r="95" fill="rgba(255,255,255,0.12)"/><circle cx="80" cy="340" r="75" fill="rgba(255,255,255,0.08)"/><text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="30" font-weight="bold">${title}</text><text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" fill="#dbeafe" font-family="Arial,sans-serif" font-size="18">${sub}</text></svg>`;
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
 
@@ -2755,7 +2895,7 @@ const defaultCodingProducts = [
       makeSvgImg('Admin Ready', 'Full Firestore Sync', '#0284c7', '#2563eb'),
       makeSvgImg('Clean Source Code', 'Single File Deployment', '#1e40af', '#60a5fa')
     ],
-    codeText: `<!DOCTYPE html>\n<html>\n<head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;background:#eff6ff;color:#1e3a8a;text-align:center;padding:30px}.card{background:#fff;padding:24px;border-radius:18px;box-shadow:0 8px 24px rgba(37,99,235,0.15)}button{background:#2563eb;color:#fff;border:none;padding:12px 24px;border-radius:12px;font-weight:bold}</style></head>\n<body>\n  <div class="card">\n    <h2>PRIME TASK Demo App</h2>\n    <p>Balance: ৳ 500.00</p>\n    <button onclick="alert('Demo Action Working!')">Start Earning</button>\n  </div>\n</body>\n</html>`
+    codeText: `<!DOCTYPE html>\n<html>\n<head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;background:#eff6ff;color:#1e3a8a;text-align:center;padding:30px}.card{background:#fff;padding:24px;border-radius:18px;box-shadow:0 8px 24px rgba(37,99,235,0.15);margin-bottom:16px}button{background:#2563eb;color:#fff;border:none;padding:12px 24px;border-radius:12px;font-weight:bold;cursor:pointer}</style></head>\n<body>\n  <div class="card">\n    <h2>PRIME TASK Demo App</h2>\n    <p>Balance: ৳ 500.00</p>\n    <button onclick="alert('Demo Action Working!')">Start Earning</button>\n  </div>\n  <div class="card"><h3>Features Included</h3><p>Daily Jobs, Oil Mining, Reselling & Wallet</p></div>\n</body>\n</html>`
   },
   {
     id: 'demo_cd2',
@@ -2783,9 +2923,13 @@ let cdSelectedPayMethod = '';
 let cdFeeSelectedMethod = '';
 let cdUploadedImagesBase64 = [];
 let currentViewedCodeObj = { title: '', code: '' };
+let currentDemoBlobUrl = null;
+let currentDemoExternalUrl = '';
 
 let selectedDailyJobObj = null;
 let djProofBase64 = '';
+let isSubmittingJobProof = false;
+const visitingInFlight = new Set();
 
 let currentPlanType = 'bdt';
 let selectedPlan = null;
@@ -2793,8 +2937,8 @@ let regUploadedPhotoBase64 = '';
 let updateUploadedPhotoBase64 = '';
 let currentTeamLevelTab = 1;
 
-// ============ IMAGE COMPRESSION HELPER ============
-function processImageUpload(file, callback, maxDim = 250) {
+// ============ IMAGE COMPRESSION HELPER (HIGH-RES SUPPORT FOR SCREENSHOTS) ============
+function processImageUpload(file, callback, maxDim = 250, quality = 0.65) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = function(e) {
@@ -2811,8 +2955,10 @@ function processImageUpload(file, callback, maxDim = 250) {
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, 0, 0, width, height);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
       callback(dataUrl);
     };
     img.src = e.target.result;
@@ -2850,9 +2996,9 @@ function handleDailyJobScreenshot(e) {
     processImageUpload(file, function(dataUrl) {
       djProofBase64 = dataUrl;
       const prev = document.getElementById('djScreenshotPreview');
-      if(prev) prev.innerHTML = `<img src="${dataUrl}" style="width:100%;max-height:130px;object-fit:cover;border-radius:10px;border:1.5px solid var(--primary-border)">`;
+      if(prev) prev.innerHTML = `<img src="${dataUrl}" style="width:100%;max-height:140px;object-fit:contain;background:#0f172a;border-radius:10px;border:1.5px solid var(--primary-border)">`;
       showToast('স্ক্রিনশট সিলেক্ট হয়েছে!', 'success');
-    }, 360);
+    }, 900, 0.85);
   }
 }
 
@@ -2861,7 +3007,7 @@ function handleCodingImagesSelect(e) {
   if(!files.length) return;
   cdUploadedImagesBase64 = [];
   const prevBox = document.getElementById('cdSellImagesPreview');
-  prevBox.innerHTML = '<span style="font-size:11px;color:var(--primary)">ছবি প্রসেস হচ্ছে...</span>';
+  prevBox.innerHTML = '<span style="font-size:11px;color:var(--primary)">উচ্চ-মানের ছবি প্রসেস হচ্ছে...</span>';
 
   let loaded = 0;
   files.forEach(file => {
@@ -2869,12 +3015,12 @@ function handleCodingImagesSelect(e) {
       cdUploadedImagesBase64.push(dataUrl);
       loaded++;
       if(loaded === files.length) {
-        prevBox.innerHTML = cdUploadedImagesBase64.map(src =>
-          `<img src="${src}" style="width:54px;height:54px;object-fit:cover;border-radius:8px;border:1.5px solid var(--primary-border)">`
+        prevBox.innerHTML = cdUploadedImagesBase64.map((src, i) =>
+          `<img src="${src}" onclick="openFullImageLightbox(cdUploadedImagesBase64, ${i})" style="width:54px;height:54px;object-fit:contain;background:#0f172a;border-radius:8px;border:1.5px solid var(--primary-border);cursor:pointer">`
         ).join('');
-        showToast(`${loaded}টি ছবি যুক্ত হয়েছে!`, 'success');
+        showToast(`${loaded}টি হাই-কোয়ালিটি ছবি যুক্ত হয়েছে!`, 'success');
       }
-    }, 360);
+    }, 1080, 0.88);
   });
 }
 
@@ -3012,7 +3158,7 @@ function showAuthToast(msg, type='') {
   }
 }
 
-// ============ APP SETTINGS LOADER (Admin Panel Dynamic Sync + Default 01739323742) ============
+// ============ APP SETTINGS LOADER ============
 let appSettings = { 
   minWithdraw: 100, 
   cryptoMinWithdraw: 100,
@@ -3144,6 +3290,7 @@ const state = {
   balance: { main: 0, refer: 0 },
   completedTasks: new Set(),
   submittedJobProofs: {},
+  approvedJobProofList: [],
   visitCompleted: new Set(),
   appGiftCodes: {},      
   redeemedCodes: [],
@@ -3201,7 +3348,6 @@ auth.onAuthStateChanged(async user => {
       const ab = document.getElementById('activationBanner');
       if(ab) ab.style.display = (data.status === 'inactive') ? 'block' : 'none';
 
-      // Real-time status transition voice announcement
       if(prevUserStatus === 'inactive' && data.status === 'active') {
         speakBangla('অভিনন্দন! আপনার অ্যাকাউন্টটি এখন একটিভ হয়েছে।');
         showToast('আপনার অ্যাকাউন্টটি এখন একটিভ হয়েছে!', 'success');
@@ -3221,7 +3367,6 @@ auth.onAuthStateChanged(async user => {
       loadUserIntoApp(data, user.uid);
       updateLockStatus();
 
-      // Welcome user by name on dashboard entry
       if(!dashboardWelcomeSpoken) {
         dashboardWelcomeSpoken = true;
         const uname = data.name || 'বন্ধু';
@@ -3235,7 +3380,6 @@ auth.onAuthStateChanged(async user => {
       }
     });
 
-    // Listen to Activation Requests for real-time Approve/Reject voice announcements
     db.collection('activation_requests')
       .where('uid', '==', user.uid)
       .onSnapshot(snap => {
@@ -3330,7 +3474,7 @@ auth.onAuthStateChanged(async user => {
   }
 });
 
-// ============ 2-LEVEL REFERRAL COMMISSION (LEVEL 1: 10% | LEVEL 2: 5%) ============
+// ============ 2-LEVEL REFERRAL COMMISSION ============
 const processingRefRewards = new Set();
 async function rewardTwoLevelReferral(uid, baseAmount) {
   if(processingRefRewards.has(uid)) return;
@@ -3758,7 +3902,7 @@ function setAvatars(photoUrl, name) {
   });
 }
 
-// ============ PAGE NAVIGATION WITH 1-SECOND RELOAD & FEMALE VOICE WELCOME ============
+// ============ PAGE NAVIGATION ============
 const pageMap = {
   home: 'nav-home', aiHelp: 'nav-aiHelp', reselling: 'nav-reselling', wallet: 'nav-wallet', team: 'nav-team', profile: 'nav-profile',
 };
@@ -4159,6 +4303,18 @@ function renderResellHistory() {
 }
 
 // ============ CODING MARKETPLACE ============
+function getCodingImages(item) {
+  if(Array.isArray(item.images) && item.images.length) return item.images;
+  if(Array.isArray(item.screenshots) && item.screenshots.length) return item.screenshots;
+  const single = item.image || item.img || item.photo || item.thumbnail;
+  if(single) return [single];
+  return [makeSvgImg(item.title || 'Coding Script', 'Source Code', '#1e3a8a', '#2563eb')];
+}
+
+function getCodingSource(item) {
+  return item.codeText || item.code || item.sourceCode || item.htmlCode || '';
+}
+
 function switchCodingTab(tab) {
   triggerOneSecReload(() => {
     const bBtn = document.getElementById('btn-cd-buy');
@@ -4209,16 +4365,14 @@ function renderCodingMarketplace() {
   const list = state.codingProducts.length ? state.codingProducts : defaultCodingProducts;
 
   grid.innerHTML = list.map(item => {
-    const imgs = Array.isArray(item.images) && item.images.length
-      ? item.images
-      : [item.image || makeSvgImg(item.title || 'Coding Script', 'Source Code', '#1e3a8a', '#2563eb')];
+    const imgs = getCodingImages(item);
     const price = Number(item.price || 0);
 
     return `
       <div class="resell-card" onclick="openCodingBuyModal('${item.id}')" style="cursor:pointer">
         <div>
           <div class="resell-thumb">
-            <img src="${imgs[0]}" alt="${item.title}">
+            <img src="${imgs[0]}" alt="${item.title || 'Coding'}">
             <span class="resell-profit-tag" style="background:var(--primary)">৳${price}</span>
             <span class="img-count-tag"><i class="fas fa-images"></i> ${imgs.length}</span>
           </div>
@@ -4242,9 +4396,7 @@ function openCodingBuyModal(prodId) {
     if(!prod) return;
     selectedCodingProduct = prod;
 
-    cdGalleryImages = Array.isArray(prod.images) && prod.images.length
-      ? prod.images
-      : [prod.image || makeSvgImg(prod.title, 'Source Code', '#1e3a8a', '#2563eb')];
+    cdGalleryImages = getCodingImages(prod);
     cdGalleryIdx = 0;
     renderCodingGallery();
 
@@ -4271,34 +4423,76 @@ function openCodingBuyModal(prodId) {
   });
 }
 
+function buildRunnableDemoHtml(prod) {
+  const rawCode = getCodingSource(prod).trim();
+  const title = prod.title || 'Live Demo';
+  const desc = prod.description || 'Complete Verified Source Code';
+
+  if(!rawCode) {
+    return `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head><body style="font-family:Poppins,sans-serif;background:#eff6ff;padding:24px;text-align:center;color:#0f172a;margin:0"><div style="background:#fff;padding:22px;border-radius:16px;border:1.5px solid #bfdbfe;box-shadow:0 4px 16px rgba(37,99,235,0.1);max-width:460px;margin:20px auto"><h2 style="color:#1e40af;margin-bottom:8px">${title}</h2><p style="font-size:13px;color:#64748b;margin-bottom:14px">${desc}</p><div style="background:#f8fafc;padding:12px;border-radius:10px;border:1px dashed #93c5fd;font-size:12px;color:#059669;font-weight:700">Live Preview Ready</div></div></body></html>`;
+  }
+
+  const hasHtml = /<\s*(?:!doctype|html|head|body|div|h1|h2|h3|p|section|main|header|footer|nav|form|table|button|style|script|ul|ol|a|img|span)/i.test(rawCode);
+  if(hasHtml) {
+    let htmlDoc = rawCode;
+    if(!/<\s*html[\s>]/i.test(htmlDoc)) {
+      htmlDoc = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${title}</title><style>html,body{margin:0;padding:0;min-height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}</style></head><body>${htmlDoc}</body></html>`;
+    } else if(!/name=["']viewport["']/i.test(htmlDoc)) {
+      htmlDoc = htmlDoc.replace(/<head[^>]*>/i, m => `${m}\n<meta name="viewport" content="width=device-width, initial-scale=1.0">`);
+    }
+    return htmlDoc;
+  }
+
+  // Plain JS/CSS/Text preview fallback
+  const escaped = rawCode.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>body{font-family:Poppins,sans-serif;background:#0f172a;color:#e2e8f0;padding:18px;margin:0}h3{color:#60a5fa;margin-top:0}pre{background:#1e293b;padding:14px;border-radius:12px;overflow:auto;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;border:1px solid #334155}</style></head><body><h3>${title} — Live Script Preview</h3><p style="font-size:12px;color:#94a3b8">${desc}</p><pre>${escaped}</pre></body></html>`;
+}
+
 function openCodingLiveDemoPreview() {
   if(!selectedCodingProduct) return;
-  triggerOneSecReload(() => {
-    const iframe = document.getElementById('codingDemoIframe');
-    if(!iframe) return;
+  const iframe = document.getElementById('codingDemoIframe');
+  const topTitle = document.getElementById('demoTopTitle');
+  if(!iframe) return;
+  if(topTitle) topTitle.textContent = selectedCodingProduct.title || 'লাইভ ডেমো প্রিভিউ';
 
-    if(selectedCodingProduct.demoUrl && selectedCodingProduct.demoUrl.startsWith('http')) {
-      iframe.removeAttribute('srcdoc');
-      iframe.src = selectedCodingProduct.demoUrl;
-    } else {
-      const rawCode = selectedCodingProduct.codeText || '';
-      const isHtml = /<\s*(html|body|div|h1|h2|p|style|script)/i.test(rawCode);
-      if(isHtml) {
-        iframe.srcdoc = rawCode;
-      } else {
-        iframe.srcdoc = `<!DOCTYPE html><html><body style="font-family:Poppins,sans-serif;background:#eff6ff;padding:24px;text-align:center;color:#0f172a">
-          <div style="background:#fff;padding:20px;border-radius:16px;border:1.5px solid #bfdbfe;box-shadow:0 4px 16px rgba(37,99,235,0.1)">
-            <h3 style="color:#1e40af;margin-bottom:8px">${selectedCodingProduct.title || 'Live Demo'}</h3>
-            <p style="font-size:13px;color:#64748b;margin-bottom:14px">${selectedCodingProduct.description || 'Complete Verified Source Code'}</p>
-            <div style="background:#f8fafc;padding:12px;border-radius:10px;border:1px dashed #93c5fd;font-size:12px;color:#059669;font-weight:700">
-              Code Length: ${rawCode.length} characters &bull; Ready to Use
-            </div>
-          </div>
-        </body></html>`;
-      }
-    }
-    showModal('codingLiveDemoModal');
-  });
+  if(currentDemoBlobUrl) {
+    URL.revokeObjectURL(currentDemoBlobUrl);
+    currentDemoBlobUrl = null;
+  }
+
+  const extUrl = (selectedCodingProduct.demoUrl || '').trim();
+  if(extUrl && extUrl.startsWith('http')) {
+    currentDemoExternalUrl = extUrl;
+    iframe.removeAttribute('srcdoc');
+    iframe.src = extUrl;
+  } else {
+    const fullHtml = buildRunnableDemoHtml(selectedCodingProduct);
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    currentDemoBlobUrl = URL.createObjectURL(blob);
+    currentDemoExternalUrl = currentDemoBlobUrl;
+    iframe.removeAttribute('srcdoc');
+    iframe.src = currentDemoBlobUrl;
+  }
+
+  showModal('codingLiveDemoModal');
+}
+
+function openDemoInNewTab() {
+  if(currentDemoExternalUrl) {
+    window.open(currentDemoExternalUrl, '_blank');
+  } else {
+    showToast('ডেমো লিংক পাওয়া যায়নি', 'error');
+  }
+}
+
+function closeCodingLiveDemoModal() {
+  closeModal('codingLiveDemoModal');
+  const iframe = document.getElementById('codingDemoIframe');
+  if(iframe) iframe.src = 'about:blank';
+  if(currentDemoBlobUrl) {
+    URL.revokeObjectURL(currentDemoBlobUrl);
+    currentDemoBlobUrl = null;
+  }
 }
 
 function renderCodingGallery() {
@@ -4365,7 +4559,7 @@ async function confirmCodingBuyOrder() {
       productId: selectedCodingProduct.id,
       title: selectedCodingProduct.title,
       price: Number(selectedCodingProduct.price || 0),
-      codeText: selectedCodingProduct.codeText || '',
+      codeText: getCodingSource(selectedCodingProduct),
       method: cdSelectedPayMethod,
       sender: sender,
       trxId: trx,
@@ -4477,10 +4671,10 @@ function openCodeFileViewer(orderId) {
   const order = state.myCodingOrders.find(o => o.id === orderId);
   if(!order) return;
 
-  let code = order.codeText || '';
+  let code = getCodingSource(order);
   if(!code) {
     const prod = state.codingProducts.find(p => p.id === order.productId) || defaultCodingProducts.find(p => p.id === order.productId);
-    if(prod && prod.codeText) code = prod.codeText;
+    if(prod) code = getCodingSource(prod);
   }
   if(!code) code = '// কোডিং ফাইল লোড হয়েছে। অ্যাডমিন কোড যুক্ত করলে এখানে সম্পূর্ণ দেখা যাবে।';
 
@@ -5003,47 +5197,58 @@ function renderUserWithdrawalHistory() {
   }).join('');
 }
 
-// ============ DAILY JOBS ============
+// ============ DAILY JOBS (ONCE ONLY + APPROVE REMOVES & GOES TO HISTORY + REJECT RESTORES) ============
 function renderDailyJobs() {
   const el = document.getElementById('dailyJobList');
   if(!el) return;
   const jobs = state.dailyTasks.length ? state.dailyTasks : [];
-  const totalEl = document.getElementById('totalTasks');
-  if(totalEl) totalEl.textContent = jobs.length;
 
   let doneCount = 0;
+  const visibleJobs = [];
+
   jobs.forEach(j => {
-    const proof = state.submittedJobProofs[String(j.id)];
-    if(state.completedTasks.has(j.id) || (proof && proof.status === 'approved')) doneCount++;
+    const jIdStr = String(j.id);
+    const proof = state.submittedJobProofs[jIdStr];
+    const isApproved = state.completedTasks.has(jIdStr) || (proof && proof.status === 'approved');
+    if(isApproved) {
+      doneCount++;
+    } else {
+      visibleJobs.push(j);
+    }
   });
+
+  const totalEl = document.getElementById('totalTasks');
+  if(totalEl) totalEl.textContent = visibleJobs.length;
   const countEl = document.getElementById('completedTasks');
   if(countEl) countEl.textContent = doneCount;
 
-  if(!jobs.length) {
-    el.innerHTML = '<div class="empty-state"><i class="fas fa-briefcase"></i><p>কোনো task নেই</p></div>';
+  if(!visibleJobs.length) {
+    el.innerHTML = '<div class="empty-state"><i class="fas fa-briefcase"></i><p>এই মুহূর্তে আর কোনো নতুন Daily Job নেই</p></div>';
     return;
   }
 
-  el.innerHTML = jobs.map(j => {
-    const proof = state.submittedJobProofs[String(j.id)];
-    const isApproved = state.completedTasks.has(j.id) || (proof && proof.status === 'approved');
+  el.innerHTML = visibleJobs.map(j => {
+    const jIdStr = String(j.id);
+    const proof = state.submittedJobProofs[jIdStr];
     const isPending = proof && proof.status === 'pending';
+    const isRejected = proof && proof.status === 'rejected';
 
-    let actionBtn = `<button class="btn btn-primary" onclick="openDailyJobProofModal('${j.id}')"><i class="fas fa-play"></i> কাজ দেখুন ও প্রুফ দিন</button>`;
-    if(isApproved) {
-      actionBtn = `<button class="btn" style="background:#f0fdf4;color:#16a34a;border:2px solid #bbf7d0" disabled><i class="fas fa-check-circle"></i> Approved / Completed</button>`;
-    } else if(isPending) {
-      actionBtn = `<button class="btn" style="background:#eff6ff;color:#1d4ed8;border:2px solid #bfdbfe" disabled><i class="fas fa-hourglass-half"></i> Pending Review</button>`;
+    let actionBtn = `<button class="btn btn-primary" onclick="openDailyJobProofModal('${jIdStr}')"><i class="fas fa-play"></i> কাজ দেখুন ও প্রুফ দিন</button>`;
+    if(isPending) {
+      actionBtn = `<button class="btn" style="background:#eff6ff;color:#1d4ed8;border:2px solid #bfdbfe" disabled><i class="fas fa-hourglass-half"></i> Pending Review (একবারই সাবমিট করা যায়)</button>`;
+    } else if(isRejected) {
+      actionBtn = `<button class="btn btn-primary" onclick="openDailyJobProofModal('${jIdStr}')"><i class="fas fa-redo"></i> পুনরায় কাজ দেখুন ও প্রুফ দিন</button>`;
     }
 
     return `
-    <div class="task-card" style="${isApproved?'opacity:0.7':''}">
+    <div class="task-card">
       ${j.image ? `<div class="task-img-banner"><img src="${j.image}" alt="${j.title}"></div>` : ''}
       <div class="task-title">${j.title}</div>
+      ${isRejected ? `<div style="background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:700;margin-bottom:8px"><i class="fas fa-exclamation-circle"></i> আপনার পূর্বের সাবমিশন রিজেক্ট হয়েছে — আবার কাজটি করতে পারবেন!</div>` : ''}
       ${j.description ? `<div class="task-desc">${j.description}</div>` : ''}
       <div class="task-meta">
         <div class="task-reward"><i class="fas fa-coins"></i> ৳${Number(j.reward || 0).toFixed(2)}</div>
-        <div class="task-time"><i class="fas fa-check-double"></i> ${j.limit ? 'Limit: ' + j.limit : 'Daily Task'}</div>
+        <div class="task-time"><i class="fas fa-check-double"></i> ${j.limit ? 'Limit: ' + j.limit : '1 Time Task'}</div>
       </div>
       ${actionBtn}
     </div>`;
@@ -5051,10 +5256,17 @@ function renderDailyJobs() {
 }
 
 function openDailyJobProofModal(jobId) {
-  const job = state.dailyTasks.find(j => String(j.id) === String(jobId));
+  const jIdStr = String(jobId);
+  const job = state.dailyTasks.find(j => String(j.id) === jIdStr);
   if(!job) return;
   if(state.user.status === 'inactive') {
     showActivationPrompt('জব সম্পূর্ণ করে আয় করতে আগে অ্যাকাউন্ট একটিভ করুন!');
+    return;
+  }
+
+  const existingProof = state.submittedJobProofs[jIdStr];
+  if(state.completedTasks.has(jIdStr) || (existingProof && (existingProof.status === 'approved' || existingProof.status === 'pending'))) {
+    showToast('এই কাজটি আপনি ইতিমধ্যে করেছেন! একবারের বেশি করা যাবে না।', 'error');
     return;
   }
 
@@ -5095,7 +5307,15 @@ function openCurrentJobLink() {
 
 async function submitDailyJobProof() {
   const user = auth.currentUser;
-  if(!user || !selectedDailyJobObj) return;
+  if(!user || !selectedDailyJobObj || isSubmittingJobProof) return;
+
+  const jIdStr = String(selectedDailyJobObj.id);
+  const existingProof = state.submittedJobProofs[jIdStr];
+  if(state.completedTasks.has(jIdStr) || (existingProof && (existingProof.status === 'approved' || existingProof.status === 'pending'))) {
+    showToast('এই কাজটি একবারের বেশি সাবমিট করা যাবে না!', 'error');
+    closeModal('dailyJobProofModal');
+    return;
+  }
 
   const linkInput = document.getElementById('djProofLinkInput').value.trim();
   const proofText = document.getElementById('djProofText').value.trim();
@@ -5104,12 +5324,16 @@ async function submitDailyJobProof() {
   if(!screenshot) { showToast('কাজের স্ক্রিনশট আপলোড করুন অথবা লিংক দিন', 'error'); return; }
   if(!proofText) { showToast('ছোট বক্সে কাজের প্রুফ লিখুন', 'error'); return; }
 
+  isSubmittingJobProof = true;
+  const submitBtn = document.getElementById('btnSubmitDailyJobProof');
+  if(submitBtn) submitBtn.disabled = true;
+
   try {
     await db.collection('job_proofs').add({
       uid: user.uid,
       userId: String(state.user.id),
       name: state.user.name,
-      jobId: String(selectedDailyJobObj.id),
+      jobId: jIdStr,
       title: selectedDailyJobObj.title,
       reward: Number(selectedDailyJobObj.reward || 0),
       screenshot: screenshot,
@@ -5135,6 +5359,9 @@ async function submitDailyJobProof() {
     speakBangla('ধন্যবাদ, আপনার কাজের প্রুফ জমা হয়েছে। অ্যাডমিন যাচাই করে টাকা যোগ করে দিবে।');
   } catch(e) {
     showToast('Error: ' + e.message, 'error');
+  } finally {
+    isSubmittingJobProof = false;
+    if(submitBtn) submitBtn.disabled = false;
   }
 }
 
@@ -5142,66 +5369,101 @@ function loadUserJobProofs(uid) {
   db.collection('job_proofs')
     .where('uid', '==', uid)
     .onSnapshot(snap => {
-      const map = {};
-      snap.docs.forEach(d => {
+      const docs = snap.docs.map(d => {
         const data = d.data();
-        map[String(data.jobId)] = data;
+        const t = data.createdAt ? (data.createdAt.toDate ? data.createdAt.toDate().getTime() : new Date(data.createdAt).getTime()) : 0;
+        return { id: d.id, ...data, rawTime: t };
+      }).sort((a, b) => a.rawTime - b.rawTime); // oldest to newest so latest overwrites
+
+      const map = {};
+      const approvedList = [];
+      docs.forEach(item => {
+        map[String(item.jobId)] = item;
+        if(item.status === 'approved') {
+          approvedList.push({
+            title: item.title || 'Daily Job',
+            reward: Number(item.reward || 0),
+            positive: true,
+            rawTime: item.rawTime || Date.now(),
+            date: new Date(item.rawTime || Date.now()).toLocaleString('en-GB'),
+            status: 'Approved'
+          });
+        }
       });
+
       state.submittedJobProofs = map;
+      state.approvedJobProofList = approvedList;
       renderDailyJobs();
+      renderJobHistory();
     }, err => console.log('Job proofs sync error:', err));
 }
 
 async function loadCompletedTasks(uid) {
   try {
-    const snap = await db.collection('users').doc(uid).collection('completedTasks').get();
-    snap.docs.forEach(d => state.completedTasks.add(Number(d.id) || d.id));
-    renderDailyJobs();
+    db.collection('users').doc(uid).collection('completedTasks').onSnapshot(snap => {
+      state.completedTasks.clear();
+      snap.docs.forEach(d => {
+        if(!d.data() || d.data().status !== 'rejected') {
+          state.completedTasks.add(String(d.id));
+        }
+      });
+      renderDailyJobs();
+    });
   } catch(e) {}
 }
 
-// ============ VISITING JOBS ============
+// ============ VISITING JOBS (ONCE ONLY + APPROVE REMOVES & GOES TO HISTORY + REJECT RESTORES) ============
 function renderVisitingJobs() {
   const el = document.getElementById('visitingJobList');
   if(!el) return;
   const jobs = state.visitTasks.length ? state.visitTasks : [];
+
+  const availableJobs = jobs.filter(j => !state.visitCompleted.has(String(j.id)));
+
   const totalEl = document.getElementById('totalVisitTasks');
-  if(totalEl) totalEl.textContent = jobs.length;
+  if(totalEl) totalEl.textContent = availableJobs.length;
 
   const countEl = document.getElementById('visitCompleted');
   if(countEl) countEl.textContent = state.visitCompleted.size;
 
-  if(!jobs.length) {
-    el.innerHTML = '<div class="empty-state"><i class="fas fa-globe"></i><p>কোনো visit task নেই</p></div>';
+  if(!availableJobs.length) {
+    el.innerHTML = '<div class="empty-state"><i class="fas fa-globe"></i><p>এই মুহূর্তে আর কোনো নতুন Visiting Job নেই</p></div>';
     return;
   }
 
-  el.innerHTML = jobs.map(j => {
-    const done = state.visitCompleted.has(j.id);
+  el.innerHTML = availableJobs.map(j => {
+    const jIdStr = String(j.id);
     const waitSec = parseInt(j.wait || j.seconds || j.time) || 20;
+    const safeTitle = String(j.title || '').replace(/'/g, "\\'");
+    const safeLink = String(j.link || '').replace(/'/g, "\\'");
     return `
-    <div class="task-card" style="${done?'opacity:0.65':''}">
+    <div class="task-card">
       <div class="task-title">${j.title}</div>
       <div class="task-meta">
         <div class="task-reward"><i class="fas fa-coins"></i> ৳${Number(j.reward || 0).toFixed(2)}</div>
         <div class="task-time"><i class="fas fa-clock"></i> ${waitSec} সেকেন্ড থাকুন</div>
       </div>
-      ${done
-        ? `<button class="btn" style="background:#f0fdf4;color:#22c55e;border:2px solid #bbf7d0" disabled><i class="fas fa-check-circle"></i> Completed</button>`
-        : `<button class="btn btn-primary" onclick="startVisit(${j.id}, ${j.reward}, '${j.title.replace(/'/g,"\\'")}', '${j.link||''}', ${waitSec}, event)"><i class="fas fa-external-link-alt"></i> লিংক ওপেন করুন (${waitSec}s)</button>`
-      }
+      <button class="btn btn-primary" onclick="startVisit('${jIdStr}', ${Number(j.reward || 0)}, '${safeTitle}', '${safeLink}', ${waitSec}, event)">
+        <i class="fas fa-external-link-alt"></i> লিংক ওপেন করুন (${waitSec}s)
+      </button>
     </div>`;
   }).join('');
 }
 
 async function startVisit(id, reward, title, link, waitSec, ev) {
   const user = auth.currentUser;
-  if(!user || state.visitCompleted.has(id)) return;
+  const idStr = String(id);
+  if(!user) return;
+  if(state.visitCompleted.has(idStr) || visitingInFlight.has(idStr)) {
+    showToast('এই ভিজিটিং জবটি একবারের বেশি করা যাবে না!', 'error');
+    return;
+  }
   if(state.user.status === 'inactive') {
     showActivationPrompt('টাস্ক সম্পূর্ণ করতে আগে অ্যাকাউন্ট একটিভ করুন!');
     return;
   }
 
+  visitingInFlight.add(idStr);
   const btn = ev.currentTarget; 
   btn.disabled = true;
 
@@ -5217,20 +5479,24 @@ async function startVisit(id, reward, title, link, waitSec, ev) {
     sec--;
     if(sec < 0) {
       clearInterval(countdown);
-      completeVisitJob(id, reward, title);
+      completeVisitJob(idStr, reward, title);
     }
   }, 1000);
 }
 
-async function completeVisitJob(id, reward, title) {
+async function completeVisitJob(idStr, reward, title) {
   const user = auth.currentUser;
-  if(!user) return;
+  if(!user || state.visitCompleted.has(idStr)) {
+    visitingInFlight.delete(idStr);
+    return;
+  }
   state.selfAction = true; 
-  state.visitCompleted.add(id);
+  state.visitCompleted.add(idStr);
+  visitingInFlight.delete(idStr);
   state.balance.main += reward;
   updateBalanceUI();
   renderVisitingJobs();
-  showToast(`ভিজিটিং সম্পন্ন! +৳${reward} যোগ হয়েছে!`, 'success');
+  showToast(`ভিজিটিং সম্পন্ন! +৳${reward} যোগ হয়েছে এবং হিস্ট্রিতে জমা হয়েছে!`, 'success');
 
   try {
     await db.collection('users').doc(user.uid).update({
@@ -5240,7 +5506,8 @@ async function completeVisitJob(id, reward, title) {
       title, amount: reward, positive: true,
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     });
-    await db.collection('users').doc(user.uid).collection('visitedTasks').doc(String(id)).set({
+    await db.collection('users').doc(user.uid).collection('visitedTasks').doc(idStr).set({
+      title, reward, status: 'approved',
       completedAt: firebase.firestore.FieldValue.serverTimestamp(),
     });
   } catch(e) {}
@@ -5248,9 +5515,16 @@ async function completeVisitJob(id, reward, title) {
 
 async function loadVisitedTasks(uid) {
   try {
-    const snap = await db.collection('users').doc(uid).collection('visitedTasks').get();
-    snap.docs.forEach(d => state.visitCompleted.add(Number(d.id) || d.id));
-    renderVisitingJobs();
+    db.collection('users').doc(uid).collection('visitedTasks').onSnapshot(snap => {
+      state.visitCompleted.clear();
+      snap.docs.forEach(d => {
+        const data = d.data();
+        if(!data || data.status !== 'rejected') {
+          state.visitCompleted.add(String(d.id));
+        }
+      });
+      renderVisitingJobs();
+    });
   } catch(e) {}
 }
 
@@ -5530,7 +5804,7 @@ function renderTransactions() {
   `).join('');
 }
 
-// ============ JOB HISTORY ============
+// ============ JOB HISTORY (MERGED TRANSACTIONS + APPROVED JOB PROOFS) ============
 function loadJobHistory(uid) {
   db.collection('users').doc(uid).collection('transactions')
     .onSnapshot(snap => {
@@ -5558,15 +5832,27 @@ function loadJobHistory(uid) {
 function renderJobHistory() {
   const el = document.getElementById('jobHistoryList');
   if(!el) return;
-  if(!state.jobHistory.length) {
+
+  const combined = [...state.jobHistory];
+  if(Array.isArray(state.approvedJobProofList)) {
+    state.approvedJobProofList.forEach(ap => {
+      const exists = combined.some(c =>
+        c.title === ap.title && Math.abs((c.rawTime || 0) - (ap.rawTime || 0)) < 86400000
+      );
+      if(!exists) combined.push(ap);
+    });
+  }
+  combined.sort((a, b) => (b.rawTime || 0) - (a.rawTime || 0));
+
+  if(!combined.length) {
     el.innerHTML = '<div class="empty-state"><i class="fas fa-folder-open"></i><p>No job history yet</p></div>';
     return;
   }
-  el.innerHTML = state.jobHistory.map(j => `
+  el.innerHTML = combined.map(j => `
     <div class="history-item">
       <div class="hi-icon" style="background:#ecfdf5"><i class="fas fa-check" style="color:#10b981"></i></div>
       <div class="hi-info"><div class="hi-title">${j.title}</div><div class="hi-date">${j.date}</div></div>
-      <div class="hi-amount positive">+৳${j.reward}</div>
+      <div class="hi-amount positive">+৳${Number(j.reward || 0).toFixed(2)}</div>
     </div>
   `).join('');
 }
